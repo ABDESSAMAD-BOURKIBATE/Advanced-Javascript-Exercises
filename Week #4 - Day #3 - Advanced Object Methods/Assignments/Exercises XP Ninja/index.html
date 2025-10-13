@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercises XP Ninja - Advanced Object Methods</title>
+</head>
+<body>
+    <h1>Exercises XP Ninja - Advanced Object Methods</h1>
+    <p>Open the browser console to see the results of the exercise.</p>
+    
+    <h2>Exercise:</h2>
+    <ol>
+        <li><strong>Exercise 1:</strong> Bird Class - Constructor execution order analysis</li>
+    </ol>
+    
+    <h3>Key Concept:</h3>
+    <p><strong>Constructor Execution Order in Class Inheritance</strong></p>
+    <ul>
+        <li>When creating an instance of a child class, the child constructor runs first</li>
+        <li>Code before <code>super()</code> executes first</li>
+        <li>When <code>super()</code> is called, the parent constructor executes</li>
+        <li>Code after <code>super()</code> executes last</li>
+    </ul>
+    
+    <h3>Expected Output:</h3>
+    <pre>
+1. "I'm pink. 🌸"
+2. "I'm a bird. 🦢"
+    </pre>
+    
+    <h3>Explanation:</h3>
+    <p>
+        The Flamingo constructor executes first, printing "I'm pink. 🌸", 
+        then calls <code>super()</code> which executes the Bird constructor, 
+        printing "I'm a bird. 🦢".
+    </p>
+    
+    <script src="exercises.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenge - Creating Objects</title>
+</head>
+<body>
+    <h1>Daily Challenge - Creating Objects</h1>
+    <p>Open the browser console to see the results of the Video class challenge.</p>
+    
+    <h2>Challenge Requirements:</h2>
+    <ol>
+        <li>✅ Create a <strong>Video</strong> class with constructor parameters (title, uploader, time)</li>
+        <li>✅ Add a <strong>watch()</strong> method that displays formatted string</li>
+        <li>✅ Instantiate first Video instance and call watch() method</li>
+        <li>✅ Instantiate second Video instance with different values</li>
+        <li>✅ <strong>Bonus:</strong> Create array to store data for five Video instances</li>
+        <li>✅ <strong>Bonus:</strong> Loop through array to instantiate Video instances</li>
+    </ol>
+    
+    <h3>Video Class Features:</h3>
+    <ul>
+        <li><strong>Constructor:</strong> Takes title, uploader, and time (in seconds)</li>
+        <li><strong>watch() method:</strong> Returns formatted string with video info</li>
+        <li><strong>Additional methods:</strong> 
+            <ul>
+                <li>getFormattedTime() - converts seconds to "Xm Ys" format</li>
+                <li>getInfo() - returns complete video information object</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <h3>Data Structure Used:</h3>
+    <p>
+        <strong>Array of Objects:</strong> The best data structure for storing video data is an array 
+        containing objects with title, uploader, and time properties. This provides clear structure 
+        and easy access to individual properties.
+    </p>
+    
+    <h3>Expected Output Format:</h3>
+    <pre>
+"uploader watched all time of title!"
+
+Example:
+"CodeAcademy watched all 120 of JavaScript Tutorial!"
+    </pre>
+    
+    <h3>Videos Created:</h3>
+    <ul>
+        <li>JavaScript Tutorial (120s) by CodeAcademy</li>
+        <li>Python Basics (180s) by TechGuru</li>
+        <li>HTML & CSS Fundamentals (240s) by WebMaster</li>
+        <li>React Components Guide (300s) by ReactPro</li>
+        <li>Node.js Backend (420s) by ServerExpert</li>
+        <li>Database Design (360s) by DataGuru</li>
+        <li>Mobile App Development (480s) by AppBuilder</li>
+    </ul>
+    
+    <script src="challenge.js"></script>
+</body>
+</html>

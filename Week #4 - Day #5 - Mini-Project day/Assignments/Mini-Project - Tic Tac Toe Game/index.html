@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Unbeatable AI Tic Tac Toe Game - Play against intelligent computer opponent">
+    <meta name="keywords" content="tic tac toe, AI game, minimax algorithm, javascript game">
+    <meta name="author" content="Advanced JavaScript Mini-Project">
+    <title>🎮 AI Tic Tac Toe - Unbeatable Computer Opponent</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="game-title">
+                <i class="fas fa-robot"></i>
+                AI Tic Tac Toe
+                <i class="fas fa-gamepad"></i>
+            </h1>
+            <p class="game-subtitle">Challenge the Unbeatable Computer!</p>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="main">
+        <div class="container">
+            <!-- Game Setup Section -->
+            <section id="gameSetup" class="game-setup">
+                <div class="setup-card">
+                    <h2><i class="fas fa-cog"></i> Game Setup</h2>
+                    
+                    <!-- Symbol Selection -->
+                    <div class="symbol-selection">
+                        <h3>Choose Your Symbol</h3>
+                        <div class="symbol-buttons">
+                            <button id="chooseX" class="symbol-btn active" data-symbol="X">
+                                <span class="symbol-display">✗</span>
+                                <span class="symbol-label">X</span>
+                            </button>
+                            <button id="chooseO" class="symbol-btn" data-symbol="O">
+                                <span class="symbol-display">◯</span>
+                                <span class="symbol-label">O</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Difficulty Selection -->
+                    <div class="difficulty-selection">
+                        <h3>Choose Difficulty</h3>
+                        <div class="difficulty-buttons">
+                            <button id="easyMode" class="difficulty-btn active" data-difficulty="easy">
+                                <i class="fas fa-smile"></i>
+                                <span>Easy</span>
+                                <small>Random moves</small>
+                            </button>
+                            <button id="hardMode" class="difficulty-btn" data-difficulty="hard">
+                                <i class="fas fa-brain"></i>
+                                <span>Hard</span>
+                                <small>Smart AI</small>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Start Game Button -->
+                    <button id="startGame" class="start-btn">
+                        <i class="fas fa-play"></i>
+                        Start Game
+                    </button>
+                </div>
+            </section>
+
+            <!-- Game Board Section -->
+            <section id="gameBoard" class="game-board-section hidden">
+                <!-- Game Info -->
+                <div class="game-info">
+                    <div class="player-info">
+                        <div class="current-player">
+                            <span id="currentPlayerSymbol" class="player-symbol">X</span>
+                            <span id="currentPlayerText">Your Turn</span>
+                        </div>
+                        <div class="game-status">
+                            <span id="gameStatus">Make your move!</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Score Board -->
+                    <div class="scoreboard">
+                        <div class="score-item">
+                            <span class="score-label">You</span>
+                            <span id="playerScore" class="score-value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Ties</span>
+                            <span id="tieScore" class="score-value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">AI</span>
+                            <span id="aiScore" class="score-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tic Tac Toe Board -->
+                <div class="board-container">
+                    <div id="board" class="board">
+                        <div class="cell" data-index="0" id="cell-0"></div>
+                        <div class="cell" data-index="1" id="cell-1"></div>
+                        <div class="cell" data-index="2" id="cell-2"></div>
+                        <div class="cell" data-index="3" id="cell-3"></div>
+                        <div class="cell" data-index="4" id="cell-4"></div>
+                        <div class="cell" data-index="5" id="cell-5"></div>
+                        <div class="cell" data-index="6" id="cell-6"></div>
+                        <div class="cell" data-index="7" id="cell-7"></div>
+                        <div class="cell" data-index="8" id="cell-8"></div>
+                    </div>
+                    
+                    <!-- Winning Line Overlay -->
+                    <div id="winningLine" class="winning-line hidden"></div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="game-controls">
+                    <button id="restartGame" class="control-btn restart-btn hidden">
+                        <i class="fas fa-redo"></i>
+                        Play Again
+                    </button>
+                    
+                    <button id="newGame" class="control-btn new-game-btn">
+                        <i class="fas fa-plus"></i>
+                        New Game
+                    </button>
+                    
+                    <button id="backToSetup" class="control-btn setup-btn">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+            </section>
+
+            <!-- Game Over Modal -->
+            <div id="gameOverModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <i id="gameOverIcon" class="fas fa-trophy"></i>
+                        <h2 id="gameOverTitle">Game Over!</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p id="gameOverMessage">Congratulations! You won!</p>
+                        <div class="final-score">
+                            <div class="score-summary">
+                                <span>Final Score:</span>
+                                <div class="score-details">
+                                    <span>You: <strong id="finalPlayerScore">0</strong></span>
+                                    <span>AI: <strong id="finalAiScore">0</strong></span>
+                                    <span>Ties: <strong id="finalTieScore">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="playAgain" class="modal-btn primary">
+                            <i class="fas fa-play"></i>
+                            Play Again
+                        </button>
+                        <button id="changeSettings" class="modal-btn secondary">
+                            <i class="fas fa-cog"></i>
+                            Change Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Thinking Indicator -->
+            <div id="aiThinking" class="ai-thinking hidden">
+                <div class="thinking-content">
+                    <div class="thinking-icon">
+                        <i class="fas fa-brain fa-pulse"></i>
+                    </div>
+                    <p>AI is thinking...</p>
+                    <div class="thinking-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-gamepad"></i> AI Tic Tac Toe</h3>
+                    <p>Advanced JavaScript Mini-Project featuring intelligent computer opponent</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Game Features</h4>
+                    <ul>
+                        <li><i class="fas fa-robot"></i> Smart AI with Minimax Algorithm</li>
+                        <li><i class="fas fa-chart-line"></i> Multiple Difficulty Levels</li>
+                        <li><i class="fas fa-trophy"></i> Score Tracking & Statistics</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies</h4>
+                    <ul>
+                        <li><i class="fab fa-html5"></i> HTML5 Semantic Structure</li>
+                        <li><i class="fab fa-css3-alt"></i> Advanced CSS3 Animations</li>
+                        <li><i class="fab fa-js-square"></i> ES6+ JavaScript & AI</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Tic Tac Toe - Advanced JavaScript Game Development</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

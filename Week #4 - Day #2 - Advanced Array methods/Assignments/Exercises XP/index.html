@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week #4 Day #2 - Advanced Array Methods</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .header h1 {
+            font-size: 3.2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .header h1 .icon {
+            display: inline-block;
+            margin-right: 15px;
+            color: #667eea;
+            animation: pulse 2s infinite;
+        }
+
+        .header .subtitle {
+            font-size: 1.4em;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .method-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.08),
+                0 0 0 1px rgba(255,255,255,0.9),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+            border-left: 6px solid;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .method-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .method-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 32px 64px rgba(0,0,0,0.12),
+                0 0 0 1px rgba(255,255,255,0.9);
+        }
+
+        .method-card:hover::before {
+            opacity: 1;
+        }
+
+        .forEach-card { 
+            border-left-color: #10b981; 
+        }
+        .forEach-card .method-icon { color: #10b981; }
+        
+        .some-card { 
+            border-left-color: #3b82f6; 
+        }
+        .some-card .method-icon { color: #3b82f6; }
+        
+        .every-card { 
+            border-left-color: #f59e0b; 
+        }
+        .every-card .method-icon { color: #f59e0b; }
+
+        .method-title {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .method-icon {
+            font-size: 1.2em;
+            background: rgba(255,255,255,0.9);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .method-card:hover .method-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .method-description {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.1em;
+            font-weight: 400;
+        }
+
+        .example-section {
+            background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 25px 0;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        .example-title i {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .code-block {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.6;
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.3), transparent);
+        }
+
+        .result-block {
+            background: #e8f5e8;
+            border: 1px solid #4CAF50;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .interactive-section {
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 24px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(102, 126, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .interactive-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .interactive-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .interactive-title i {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 16px 28px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn i {
+            font-size: 1.2em;
+        }
+
+        .console-output {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 16px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            max-height: 450px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            margin: 25px 0;
+            line-height: 1.6;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .console-output::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, transparent 100%);
+            border-radius: 16px 16px 0 0;
+            pointer-events: none;
+        }
+
+        .console-output::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .console-output::-webkit-scrollbar-track {
+            background: rgba(100, 116, 139, 0.1);
+            border-radius: 4px;
+        }
+
+        .console-output::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.3);
+            border-radius: 4px;
+        }
+
+        .console-output::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.5);
+        }
+
+        .exercise-highlight {
+            background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid #f59e0b;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 25px 0;
+            border-left: 6px solid #f59e0b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+        }
+
+        .exercise-title {
+            color: #92400e;
+            font-weight: 700;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exercise-title i {
+            background: rgba(245, 158, 11, 0.2);
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .learning-objectives {
+            background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            position: relative;
+        }
+
+        .learning-objectives::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .learning-title {
+            color: #1e40af;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .learning-title i {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            color: #3b82f6;
+        }
+
+        .objective-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objective-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .objective-list li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .resource-links {
+            background: linear-gradient(145deg, #f3e8ff 0%, #e9d5ff 100%);
+            border-radius: 20px;
+            padding: 32px;
+            margin: 40px 0;
+            border: 1px solid rgba(147, 51, 234, 0.2);
+            position: relative;
+        }
+
+        .resource-links::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .resource-title {
+            color: #6b21a8;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .resource-title i {
+            background: rgba(147, 51, 234, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            color: #9333ea;
+        }
+
+        .resource-links a {
+            color: #7c3aed;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(147, 51, 234, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+        }
+
+        .resource-links a:hover {
+            color: #5b21b6;
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(147, 51, 234, 0.15);
+        }
+
+        .resource-links a i {
+            color: #9333ea;
+            background: rgba(147, 51, 234, 0.1);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 1.1em;
+        }
+
+        /* Additional Professional Styles */
+        .result-block {
+            background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #22c55e;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.8;
+            border-left: 6px solid #16a34a;
+        }
+
+        .result-block i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Status Indicators */
+        .status-success { color: #10b981; }
+        .status-warning { color: #f59e0b; }
+        .status-error { color: #ef4444; }
+        .status-info { color: #3b82f6; }
+
+        /* Enhanced Hover Effects */
+        .method-card:hover .method-title {
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1));
+            -webkit-background-clip: text;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 .icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .methods-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .test-buttons {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 14px 20px;
+                font-size: 1em;
+            }
+            
+            .method-title {
+                font-size: 1.6em;
+            }
+            
+            .interactive-title {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+                margin: 5px;
+                border-radius: 16px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .method-card {
+                padding: 20px;
+            }
+            
+            .interactive-section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-code icon"></i>Advanced Array Methods</h1>
+            <div class="subtitle">Week #4 - Day #2: forEach(), some(), every()</div>
+        </div>
+
+        <div class="learning-objectives">
+            <div class="learning-title">
+                <i class="fas fa-bullseye"></i> What You Will Learn
+            </div>
+            <ul class="objective-list">
+                <li><strong>forEach()</strong> - Execute a function for each array element</li>
+                <li><strong>some()</strong> - Test if at least one element passes a condition</li>
+                <li><strong>every()</strong> - Test if all elements pass a condition</li>
+                <li>When to use each method for optimal code efficiency</li>
+                <li>Advanced callback patterns and early termination</li>
+            </ul>
+        </div>
+
+        <div class="resource-links">
+            <div class="resource-title">
+                <i class="fas fa-book-open"></i> Useful Resources
+            </div>
+            <a href="#" onclick="alert('Video resource: forEach method explained')">
+                <i class="fab fa-youtube"></i> Video on forEach method
+            </a>
+            <a href="#" onclick="alert('Video resource: forEach advanced examples')">
+                <i class="fab fa-youtube"></i> Video #2 on forEach method
+            </a>
+            <a href="#" onclick="alert('Video resource: some method tutorial')">
+                <i class="fab fa-youtube"></i> Video on some method
+            </a>
+            <a href="#" onclick="alert('Video resource: every method explained')">
+                <i class="fab fa-youtube"></i> Video on every method
+            </a>
+        </div>
+
+        <div class="methods-grid">
+            <div class="method-card forEach-card">
+                <div class="method-title">
+                    <i class="fas fa-sync-alt method-icon"></i> forEach()
+                </div>
+                <div class="method-description">
+                    The forEach method calls a function for each element in the array. Perfect for side effects like logging or DOM manipulation.
+                </div>
+                <div class="example-section">
+                    <div class="example-title">
+                        <i class="fas fa-code"></i> Basic Example:
+                    </div>
+                    <div class="code-block">const numbers = [1, 2, 3, 4];
+numbers.forEach((num, index) => {
+    console.log(`${index}: ${num}`);
+});</div>
+                </div>
+                <div class="exercise-highlight">
+                    <div class="exercise-title">
+                        <i class="fas fa-target"></i> Exercise:
+                    </div>
+                    Display only even numbers from [10,11,12,15,20]
+                </div>
+            </div>
+
+            <div class="method-card some-card">
+                <div class="method-title">
+                    <i class="fas fa-search method-icon"></i> some()
+                </div>
+                <div class="method-description">
+                    Tests whether at least one element passes the test. Returns true/false and stops as soon as it finds a match.
+                </div>
+                <div class="example-section">
+                    <div class="example-title">
+                        <i class="fas fa-code"></i> Basic Example:
+                    </div>
+                    <div class="code-block">const numbers = [1, 2, 3, 4];
+const hasEven = numbers.some(num => num % 2 === 0);
+console.log(hasEven); // true</div>
+                </div>
+                <div class="exercise-highlight">
+                    <div class="exercise-title">
+                        <i class="fas fa-target"></i> Exercise:
+                    </div>
+                    Check if any word in ["wow","hey","bye"] starts with 'h'
+                </div>
+            </div>
+
+            <div class="method-card every-card">
+                <div class="method-title">
+                    <i class="fas fa-check-double method-icon"></i> every()
+                </div>
+                <div class="method-description">
+                    Tests whether all elements pass the test. Returns true only if ALL elements satisfy the condition.
+                </div>
+                <div class="example-section">
+                    <div class="example-title">
+                        <i class="fas fa-code"></i> Basic Example:
+                    </div>
+                    <div class="code-block">const numbers = [2, 4, 6, 8];
+const allEven = numbers.every(num => num % 2 === 0);
+console.log(allEven); // true</div>
+                </div>
+                <div class="exercise-highlight">
+                    <div class="exercise-title">
+                        <i class="fas fa-target"></i> Exercise:
+                    </div>
+                    Check if all words in ["hello","hey","hola"] start with 'h'
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <div class="interactive-title">
+                <i class="fas fa-flask"></i> Interactive Testing
+            </div>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2em; opacity: 0.9;">
+                Run the exercises and see the results in the console below!
+            </p>
+            
+            <div class="test-buttons">
+                <button class="btn" onclick="runAllExercises()">
+                    <i class="fas fa-rocket"></i> Run All Exercises
+                </button>
+                <button class="btn" onclick="runForEachDemo()">
+                    <i class="fas fa-sync-alt"></i> forEach Demo
+                </button>
+                <button class="btn" onclick="runSomeDemo()">
+                    <i class="fas fa-search"></i> some Demo
+                </button>
+                <button class="btn" onclick="runEveryDemo()">
+                    <i class="fas fa-check-double"></i> every Demo
+                </button>
+                <button class="btn" onclick="clearConsole()">
+                    <i class="fas fa-trash"></i> Clear Console
+                </button>
+            </div>
+
+            <div class="console-output" id="console-output">
+Welcome to Advanced Array Methods Interactive Learning!
+
+This console will display:
+   • Detailed step-by-step execution
+   • Real-time method demonstrations  
+   • Performance insights and explanations
+   • Best practice recommendations
+
+Click any button above to begin your array methods study!
+
+Pro Tip: Watch how some() and every() use early termination for better performance.
+            </div>
+        </div>
+
+        <div class="example-section">
+            <div class="example-title">
+                <i class="fas fa-graduation-cap"></i> Method Comparison Summary:
+            </div>
+            <div class="result-block">
+<i class="fas fa-sync-alt" style="color: #10b981;"></i> forEach(): Executes function for EACH element (no return value)
+<i class="fas fa-search" style="color: #3b82f6;"></i> some(): Returns true if ANY element matches (early termination)
+<i class="fas fa-check-double" style="color: #f59e0b;"></i> every(): Returns true if ALL elements match (early termination)
+
+<i class="fas fa-lightbulb" style="color: #8b5cf6;"></i> Use forEach for actions, some for "exists", every for "all valid"
+            </div>
+        </div>
+        
+        <!-- Professional Footer -->
+        <footer style="margin-top: 60px; padding: 30px; background: linear-gradient(145deg, #f8fafc, #e2e8f0); border-radius: 20px; text-align: center; border-top: 3px solid #667eea;">
+            <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 8px; color: #64748b;">
+                    <i class="fas fa-graduation-cap" style="color: #667eea;"></i>
+                    <span>Advanced JavaScript Training</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; color: #64748b;">
+                    <i class="fas fa-calendar-alt" style="color: #667eea;"></i>
+                    <span>Week #4 - Day #2</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; color: #64748b;">
+                    <i class="fas fa-code" style="color: #667eea;"></i>
+                    <span>Array Methods Study</span>
+                </div>
+            </div>
+            
+            <div style="color: #64748b; font-size: 0.9em; line-height: 1.6;">
+                <p style="margin: 5px 0;"><strong>Topics Covered:</strong> forEach(), some(), every() methods</p>
+                <p style="margin: 5px 0;"><strong>Key Concepts:</strong> Early termination, performance optimization, callback patterns</p>
+                <p style="margin: 15px 0 5px 0; color: #1e293b; font-weight: 600;">
+                    <i class="fas fa-code" style="color: #667eea; margin-right: 8px;"></i>
+                    Advanced JavaScript Array Methods
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="exercises.js"></script>
+    <script>
+        // Capture console output for display
+        let consoleHistory = '';
+        const originalLog = console.log;
+        
+        console.log = function(...args) {
+            const message = args.map(arg => {
+                if (typeof arg === 'object' && arg !== null) {
+                    return JSON.stringify(arg, null, 2);
+                }
+                return String(arg);
+            }).join(' ');
+            
+            consoleHistory += message + '\n';
+            originalLog.apply(console, args);
+            updateConsoleDisplay();
+        };
+
+        function updateConsoleDisplay() {
+            const outputDiv = document.getElementById('console-output');
+            if (outputDiv) {
+                outputDiv.textContent = consoleHistory;
+                outputDiv.scrollTop = outputDiv.scrollHeight;
+            }
+        }
+
+        function clearConsole() {
+            consoleHistory = '';
+            updateConsoleDisplay();
+            console.log('Console cleared! Ready for new tests.');
+            console.log('Select a demo above to see array methods in action.\n');
+            
+            // Add welcome message with instructions
+            setTimeout(() => {
+                console.log('Available Demonstrations:');
+                console.log('   • forEach() - Execute function for each element');
+                console.log('   • some()    - Test if any element matches condition');
+                console.log('   • every()   - Test if all elements match condition');
+                console.log('   • All       - Run complete exercise suite\n');
+            }, 500);
+        }
+
+        // Enhanced error handling
+        window.addEventListener('error', function(e) {
+            console.log('❌ Error occurred:', e.message);
+        });
+
+        // Professional loading states
+        function showLoading(buttonElement) {
+            const originalText = buttonElement.innerHTML;
+            buttonElement.innerHTML = '<i class="loading"></i> Processing...';
+            buttonElement.disabled = true;
+            
+            setTimeout(() => {
+                buttonElement.innerHTML = originalText;
+                buttonElement.disabled = false;
+            }, 2000);
+        }
+
+        function runAllExercises() {
+            console.log('Running all exercises...\n');
+            console.log('Loading comprehensive demonstration...\n');
+            
+            // Show loading state
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            // Reload the page to re-run all exercises
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        }
+
+        function runForEachDemo() {
+            console.log('═══════════════════════════════════════');
+            console.log('forEach() Method Demonstration');
+            console.log('═══════════════════════════════════════\n');
+            
+            const numbers = [10, 11, 12, 15, 20];
+            console.log('Input Array:', numbers);
+            console.log('Task: Display only even numbers\n');
+            
+            console.log('Processing each element:');
+            numbers.forEach((number, index) => {
+                const isEven = number % 2 === 0;
+                const status = isEven ? 'EVEN' : 'ODD';
+                console.log(`   Index ${index}: ${number} → ${status}`);
+            });
+            
+            console.log('\nEven numbers only:');
+            numbers.forEach(number => {
+                if (number % 2 === 0) {
+                    console.log(`   ${number} is even`);
+                }
+            });
+            
+            console.log('\nforEach() demonstration completed!\n');
+        }
+
+        function runSomeDemo() {
+            console.log('═══════════════════════════════════════');
+            console.log('some() Method Demonstration');
+            console.log('═══════════════════════════════════════\n');
+            
+            const words = ["wow", "hey", "bye"];
+            console.log('Input Array:', words);
+            console.log('Task: Check if any word starts with "h"\n');
+            
+            console.log('Testing each element (with early termination):');
+            const startsWithH = words.some(word => {
+                const result = word.startsWith('h');
+                const status = result ? 'MATCH' : 'NO MATCH';
+                console.log(`   Testing "${word}" → ${status}`);
+                return result;
+            });
+            
+            console.log('\nFinal Result:');
+            console.log(`   some() returned: ${startsWithH ? 'TRUE' : 'FALSE'}`);
+            console.log(`   Explanation: ${startsWithH ? 'Found at least one word starting with "h"' : 'No words start with "h"'}`);
+            
+            console.log('\nsome() demonstration completed!\n');
+        }
+
+        function runEveryDemo() {
+            console.log('═══════════════════════════════════════');
+            console.log('every() Method Demonstration');
+            console.log('═══════════════════════════════════════\n');
+            
+            const wordsH = ["hello", "hey", "hola"];
+            console.log('Input Array:', wordsH);
+            console.log('Task: Check if ALL words start with "h"\n');
+            
+            console.log('Testing each element (with early termination):');
+            const allStartWithH = wordsH.every(word => {
+                const result = word.startsWith('h');
+                const status = result ? 'PASS' : 'FAIL';
+                console.log(`   Checking "${word}" → ${status}`);
+                return result;
+            });
+            
+            console.log('\nFinal Result:');
+            console.log(`   every() returned: ${allStartWithH ? 'TRUE' : 'FALSE'}`);
+            console.log(`   Explanation: ${allStartWithH ? 'ALL words start with "h"' : 'NOT all words start with "h"'}`);
+            
+            console.log('\nevery() demonstration completed!\n');
+        }
+
+        // Initialize console display on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                updateConsoleDisplay();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

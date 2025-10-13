@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenge - HTML Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-container {
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 150px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+        
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+        
+        .output-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .output-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .json-output {
+            background-color: white;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+            min-height: 50px;
+            word-wrap: break-word;
+        }
+        
+        .empty-state {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .instructions {
+            background-color: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Challenge - HTML Form</h1>
+        
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <p>Fill out the form below and click Send. The data will be retrieved and displayed as a JSON string on the DOM.</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="userForm">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="John" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="lastname" name="lastname" placeholder="Doe" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send</button>
+            </form>
+        </div>
+        
+        <div class="output-section">
+            <h3>JSON Output:</h3>
+            <div id="jsonOutput" class="json-output">
+                <span class="empty-state">JSON data will appear here after form submission...</span>
+            </div>
+        </div>
+        
+        <!-- Additional Features -->
+        <div class="output-section" style="margin-top: 20px;">
+            <h3>Form Submissions History:</h3>
+            <div id="submissionHistory" class="json-output" style="max-height: 200px; overflow-y: auto;">
+                <span class="empty-state">Submission history will appear here...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Daily Challenge - HTML Form JavaScript
+        
+        // Array to store submission history
+        let submissionHistory = [];
+        
+        // Get DOM elements
+        const form = document.getElementById('userForm');
+        const nameInput = document.getElementById('name');
+        const lastnameInput = document.getElementById('lastname');
+        const jsonOutput = document.getElementById('jsonOutput');
+        const historyOutput = document.getElementById('submissionHistory');
+        
+        // Add event listener to form
+        form.addEventListener('submit', function(event) {
+            // Prevent default form submission
+            event.preventDefault();
+            
+            // Retrieve data from inputs
+            const formData = {
+                name: nameInput.value.trim(),
+                lastname: lastnameInput.value.trim()
+            };
+            
+            // Convert to JSON string
+            const jsonString = JSON.stringify(formData);
+            
+            // Display JSON string on DOM
+            jsonOutput.innerHTML = jsonString;
+            jsonOutput.classList.remove('empty-state');
+            
+            // Add to submission history
+            submissionHistory.push({
+                timestamp: new Date().toLocaleString(),
+                data: formData
+            });
+            
+            // Update history display
+            updateSubmissionHistory();
+            
+            // Add visual feedback
+            showSuccess();
+            
+            // Log to console for debugging
+            console.log('Form submitted:', formData);
+            console.log('JSON string:', jsonString);
+        });
+        
+        // Function to update submission history
+        function updateSubmissionHistory() {
+            if (submissionHistory.length > 0) {
+                const historyHTML = submissionHistory.map((entry, index) => {
+                    return `<div style="margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                        <strong>Submission ${index + 1}</strong> - ${entry.timestamp}
+                        <br>
+                        <code>${JSON.stringify(entry.data)}</code>
+                    </div>`;
+                }).join('');
+                
+                historyOutput.innerHTML = historyHTML;
+            }
+        }
+        
+        // Function to show success feedback
+        function showSuccess() {
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sent!';
+            submitBtn.style.backgroundColor = '#28a745';
+            
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.backgroundColor = '#007bff';
+            }, 1500);
+        }
+        
+        // Add input validation and formatting
+        nameInput.addEventListener('input', function() {
+            // Capitalize first letter
+            this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1).toLowerCase();
+        });
+        
+        lastnameInput.addEventListener('input', function() {
+            // Capitalize first letter
+            this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1).toLowerCase();
+        });
+        
+        // Add keyboard shortcut (Enter to submit)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && event.ctrlKey) {
+                form.dispatchEvent(new Event('submit'));
+            }
+        });
+        
+        // Clear history function (bonus feature)
+        function clearHistory() {
+            submissionHistory = [];
+            historyOutput.innerHTML = '<span class="empty-state">Submission history cleared...</span>';
+        }
+        
+        // Add clear button to history section
+        window.addEventListener('load', function() {
+            const clearBtn = document.createElement('button');
+            clearBtn.textContent = 'Clear History';
+            clearBtn.style.cssText = 'margin-top: 10px; padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;';
+            clearBtn.onclick = clearHistory;
+            
+            clearBtn.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#c82333';
+            });
+            
+            clearBtn.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '#dc3545';
+            });
+            
+            document.querySelector('.output-section:last-child').appendChild(clearBtn);
+        });
+        
+        // Form validation feedback
+        function validateForm() {
+            const name = nameInput.value.trim();
+            const lastname = lastnameInput.value.trim();
+            
+            if (!name || !lastname) {
+                alert('Please fill in both name and lastname fields.');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Enhanced form submission with validation
+        form.addEventListener('submit', function(event) {
+            if (!validateForm()) {
+                event.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

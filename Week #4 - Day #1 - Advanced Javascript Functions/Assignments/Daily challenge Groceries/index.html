@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenge: Groceries - Pass By Value & Reference</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .challenge-info {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .concept-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .concept-title {
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .concept-title::before {
+            content: "💡";
+            margin-right: 10px;
+            font-size: 1.5em;
+        }
+        
+        .code-output {
+            background: #263238;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 3px solid #37474f;
+        }
+        
+        .highlight {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 8px;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Daily Challenge: Groceries</h1>
+        <div class="subtitle">Understanding Pass By Value & Pass By Reference</div>
+        
+        <div class="challenge-info">
+            <h3><span class="emoji">🎯</span>What You Will Learn:</h3>
+            <ul>
+                <li><strong>Objects</strong> - Working with complex data structures</li>
+                <li><strong>Reference vs Value</strong> - Understanding how JavaScript handles different data types</li>
+                <li><strong>Arrow Functions</strong> - Modern function syntax</li>
+                <li><strong>forEach Method</strong> - Array iteration technique</li>
+            </ul>
+        </div>
+        
+        <div class="concept-box">
+            <div class="concept-title">Key Concepts</div>
+            <p><strong>Pass By Value:</strong> Primitives (string, number, boolean) create copies</p>
+            <p><strong>Pass By Reference:</strong> Objects (arrays, objects) share the same memory location</p>
+        </div>
+        
+        <div class="highlight">
+            <h4><span class="emoji">📝</span>Challenge Tasks:</h4>
+            <ol>
+                <li>Create <code>displayGroceries()</code> arrow function using forEach</li>
+                <li>Create <code>cloneGroceries()</code> function to demonstrate reference vs value</li>
+                <li>Test primitive vs object behavior when copying variables</li>
+                <li>Understand why changes to objects affect all references</li>
+            </ol>
+        </div>
+        
+        <button class="btn" onclick="runChallenge()">🚀 Run Challenge</button>
+        <button class="btn" onclick="clearOutput()">🗑️ Clear Console</button>
+        
+        <div class="concept-box">
+            <div class="concept-title">Console Output</div>
+            <div class="code-output" id="console-output">
+                Click "Run Challenge" to see the results!
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><span class="emoji">⏰</span>Duration: ~40 minutes | <span class="emoji">⭐</span>Difficulty: Beginner</p>
+            <p><strong>Don't forget to push to GitHub!</strong></p>
+        </div>
+    </div>
+    
+    <script src="challenge.js"></script>
+    <script>
+        // Capture console.log output for display
+        let consoleOutput = '';
+        const originalLog = console.log;
+        
+        console.log = function(...args) {
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            consoleOutput += message + '\n';
+            originalLog.apply(console, args);
+            updateOutput();
+        };
+        
+        function updateOutput() {
+            const outputDiv = document.getElementById('console-output');
+            if (outputDiv) {
+                outputDiv.textContent = consoleOutput;
+            }
+        }
+        
+        function runChallenge() {
+            consoleOutput = '';
+            // Re-run the challenge by reloading the script
+            location.reload();
+        }
+        
+        function clearOutput() {
+            consoleOutput = '';
+            updateOutput();
+        }
+        
+        // Update output on load
+        window.addEventListener('load', () => {
+            setTimeout(updateOutput, 100);
+        });
+    </script>
+</body>
+</html>

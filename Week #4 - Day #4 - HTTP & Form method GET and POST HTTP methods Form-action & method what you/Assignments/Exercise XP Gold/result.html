@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Results - Exercise XP Gold</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .results-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .data-display {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .data-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #007bff;
+            border-radius: 3px;
+        }
+        
+        .data-label {
+            font-weight: bold;
+            color: #007bff;
+            text-transform: uppercase;
+        }
+        
+        .data-value {
+            font-size: 18px;
+            color: #333;
+            margin-left: 10px;
+        }
+        
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .back-button:hover {
+            background-color: #545b62;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .url-info {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .url-info h3 {
+            margin-top: 0;
+        }
+        
+        .url-display {
+            font-family: 'Courier New', monospace;
+            background-color: #f1f3f4;
+            padding: 10px;
+            border-radius: 3px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="results-container">
+        <h1>Form Submission Results</h1>
+        
+        <!-- Section tag to display the sent data -->
+        <section id="formResults">
+            <!-- Data will be populated here using DOM -->
+        </section>
+        
+        <section id="urlInfo">
+            <!-- URL information will be displayed here -->
+        </section>
+        
+        <a href="index.html" class="back-button">← Back to Form</a>
+    </div>
+
+    <script>
+        // Function to get URL parameters
+        function getURLParameters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const params = {};
+            
+            for (const [key, value] of urlParams) {
+                params[key] = value;
+            }
+            
+            return params;
+        }
+        
+        // Function to display form data using DOM
+        function displayFormData() {
+            const resultsSection = document.getElementById('formResults');
+            const urlInfoSection = document.getElementById('urlInfo');
+            const params = getURLParameters();
+            
+            // Check if we have data
+            if (Object.keys(params).length === 0) {
+                resultsSection.innerHTML = `
+                    <div class="error-message">
+                        <h3>No Data Received</h3>
+                        <p>No form data was found in the URL. Please go back and submit the form.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'success-message';
+            successMessage.innerHTML = `
+                <h3>✅ Form Data Received Successfully!</h3>
+                <p>The following data was sent from the form and is now being displayed using DOM manipulation:</p>
+            `;
+            resultsSection.appendChild(successMessage);
+            
+            // Create data display container
+            const dataDisplay = document.createElement('div');
+            dataDisplay.className = 'data-display';
+            
+            const dataTitle = document.createElement('h3');
+            dataTitle.textContent = 'Submitted Data:';
+            dataTitle.style.marginTop = '0';
+            dataDisplay.appendChild(dataTitle);
+            
+            // Display each parameter
+            for (const [key, value] of Object.entries(params)) {
+                const dataItem = document.createElement('div');
+                dataItem.className = 'data-item';
+                
+                const label = document.createElement('span');
+                label.className = 'data-label';
+                label.textContent = key.toUpperCase() + ':';
+                
+                const valueSpan = document.createElement('span');
+                valueSpan.className = 'data-value';
+                valueSpan.textContent = decodeURIComponent(value);
+                
+                dataItem.appendChild(label);
+                dataItem.appendChild(valueSpan);
+                dataDisplay.appendChild(dataItem);
+            }
+            
+            resultsSection.appendChild(dataDisplay);
+            
+            // Display URL information
+            urlInfoSection.innerHTML = `
+                <div class="url-info">
+                    <h3>📄 Technical Information</h3>
+                    <p><strong>Method Used:</strong> GET (data sent via URL parameters)</p>
+                    <p><strong>Current URL:</strong></p>
+                    <div class="url-display">${window.location.href}</div>
+                    <p><strong>Parsed Parameters:</strong></p>
+                    <div class="url-display">${JSON.stringify(params, null, 2)}</div>
+                </div>
+            `;
+        }
+        
+        // Function to create a personalized greeting
+        function createPersonalizedGreeting() {
+            const params = getURLParameters();
+            
+            if (params.name || params.lastname) {
+                const greeting = document.createElement('div');
+                greeting.style.textAlign = 'center';
+                greeting.style.marginBottom = '20px';
+                greeting.style.padding = '15px';
+                greeting.style.backgroundColor = '#e7f3ff';
+                greeting.style.borderRadius = '5px';
+                greeting.style.border = '1px solid #007bff';
+                
+                const fullName = `${params.name || ''} ${params.lastname || ''}`.trim();
+                greeting.innerHTML = `
+                    <h2 style="color: #007bff; margin: 0;">
+                        Hello, ${fullName}! 👋
+                    </h2>
+                    <p style="margin: 10px 0 0 0; color: #666;">
+                        Welcome to the results page. Your form data has been processed successfully.
+                    </p>
+                `;
+                
+                document.querySelector('.results-container').insertBefore(
+                    greeting, 
+                    document.getElementById('formResults')
+                );
+            }
+        }
+        
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            createPersonalizedGreeting();
+            displayFormData();
+            
+            console.log('Form data received:', getURLParameters());
+            console.log('Current URL:', window.location.href);
+        });
+        
+        // Add some interactive features
+        window.addEventListener('load', function() {
+            // Add animation to data items
+            const dataItems = document.querySelectorAll('.data-item');
+            dataItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    item.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

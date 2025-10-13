@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daily Challenge - Anagram Detector: Check if two strings are anagrams">
+    <meta name="keywords" content="anagram, strings, javascript, word puzzle, daily challenge">
+    <meta name="author" content="Advanced JavaScript Daily Challenge">
+    <title>📝 Anagram Detector - Daily Challenge</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="title">
+                <i class="fas fa-spell-check"></i>
+                Anagram Detector
+                <i class="fas fa-shuffle"></i>
+            </h1>
+            <p class="subtitle">Challenge: Check if two strings are anagrams of each other</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Anagram Explanation -->
+            <section class="info-section">
+                <div class="info-card">
+                    <h2><i class="fas fa-question-circle"></i> What is an Anagram?</h2>
+                    <p>An <strong>anagram</strong> is a word or phrase formed by rearranging the letters of another word or phrase, using all the original letters exactly once.</p>
+                    
+                    <div class="examples">
+                        <h3>Examples:</h3>
+                        <div class="example-grid">
+                            <div class="example-item">
+                                <span class="word1">"Astronomer"</span>
+                                <i class="fas fa-arrows-alt-h"></i>
+                                <span class="word2">"Moon starer"</span>
+                            </div>
+                            <div class="example-item">
+                                <span class="word1">"School master"</span>
+                                <i class="fas fa-arrows-alt-h"></i>
+                                <span class="word2">"The classroom"</span>
+                            </div>
+                            <div class="example-item">
+                                <span class="word1">"The Morse Code"</span>
+                                <i class="fas fa-arrows-alt-h"></i>
+                                <span class="word2">"Here come dots"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Anagram Tester -->
+            <section class="tester-section">
+                <div class="tester-card">
+                    <h2><i class="fas fa-test-tube"></i> Anagram Tester</h2>
+                    
+                    <!-- Input Form -->
+                    <form id="anagramForm" class="anagram-form">
+                        <div class="input-group">
+                            <label for="string1">First String:</label>
+                            <input 
+                                type="text" 
+                                id="string1" 
+                                name="string1" 
+                                placeholder="Enter first word or phrase..."
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="string2">Second String:</label>
+                            <input 
+                                type="text" 
+                                id="string2" 
+                                name="string2" 
+                                placeholder="Enter second word or phrase..."
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                        
+                        <button type="submit" class="test-btn">
+                            <i class="fas fa-search"></i>
+                            Check Anagram
+                        </button>
+                    </form>
+
+                    <!-- Result Display -->
+                    <div id="result" class="result-display">
+                        <div class="result-content">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Enter two strings above to check if they are anagrams</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Test Examples -->
+            <section class="examples-section">
+                <div class="examples-card">
+                    <h2><i class="fas fa-rocket"></i> Quick Test Examples</h2>
+                    <p>Click on any example below to test it instantly:</p>
+                    
+                    <div class="quick-examples">
+                        <button class="example-btn" data-string1="listen" data-string2="silent">
+                            <span>"listen" ↔ "silent"</span>
+                            <small>Classic example</small>
+                        </button>
+                        
+                        <button class="example-btn" data-string1="astronomer" data-string2="moon starer">
+                            <span>"astronomer" ↔ "moon starer"</span>
+                            <small>With spaces</small>
+                        </button>
+                        
+                        <button class="example-btn" data-string1="Conversation" data-string2="Voices rant on">
+                            <span>"Conversation" ↔ "Voices rant on"</span>
+                            <small>Mixed case</small>
+                        </button>
+                        
+                        <button class="example-btn" data-string1="The Eyes" data-string2="They See">
+                            <span>"The Eyes" ↔ "They See"</span>
+                            <small>Perfect match</small>
+                        </button>
+                        
+                        <button class="example-btn" data-string1="hello" data-string2="world">
+                            <span>"hello" ↔ "world"</span>
+                            <small>Not anagrams</small>
+                        </button>
+                        
+                        <button class="example-btn" data-string1="Debit Card" data-string2="Bad Credit">
+                            <span>"Debit Card" ↔ "Bad Credit"</span>
+                            <small>Financial fun</small>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Function Details -->
+            <section class="function-section">
+                <div class="function-card">
+                    <h2><i class="fas fa-code"></i> Function Implementation</h2>
+                    
+                    <div class="code-display">
+                        <h3>Core Anagram Function:</h3>
+                        <pre><code class="javascript">function isAnagram(str1, str2) {
+    // Normalize strings: remove spaces, convert to lowercase
+    const normalize = (str) => str.replace(/\s+/g, '').toLowerCase();
+    
+    const normalized1 = normalize(str1);
+    const normalized2 = normalize(str2);
+    
+    // Check if lengths are different
+    if (normalized1.length !== normalized2.length) {
+        return false;
+    }
+    
+    // Sort characters and compare
+    const sorted1 = normalized1.split('').sort().join('');
+    const sorted2 = normalized2.split('').sort().join('');
+    
+    return sorted1 === sorted2;
+}</code></pre>
+                    </div>
+                    
+                    <div class="algorithm-steps">
+                        <h3>Algorithm Steps:</h3>
+                        <ol>
+                            <li><strong>Normalize:</strong> Remove whitespace and convert to lowercase</li>
+                            <li><strong>Length Check:</strong> If lengths differ, not anagrams</li>
+                            <li><strong>Sort:</strong> Split into arrays, sort characters</li>
+                            <li><strong>Compare:</strong> Join back and compare sorted strings</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test Results History -->
+            <section class="history-section">
+                <div class="history-card">
+                    <h2>
+                        <i class="fas fa-history"></i> 
+                        Test History
+                        <button id="clearHistory" class="clear-btn">
+                            <i class="fas fa-trash"></i>
+                            Clear
+                        </button>
+                    </h2>
+                    
+                    <div id="testHistory" class="test-history">
+                        <p class="no-history">No tests performed yet. Try the examples above!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-spell-check"></i> Anagram Detector</h3>
+                    <p>Advanced JavaScript Daily Challenge - String manipulation and array methods</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Whitespace trimming</li>
+                        <li><i class="fas fa-check"></i> Case insensitive comparison</li>
+                        <li><i class="fas fa-check"></i> Real-time validation</li>
+                        <li><i class="fas fa-check"></i> Interactive examples</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>JavaScript Concepts</h4>
+                    <ul>
+                        <li><i class="fab fa-js-square"></i> String methods (replace, split, join)</li>
+                        <li><i class="fas fa-sort"></i> Array sorting and manipulation</li>
+                        <li><i class="fas fa-function"></i> Function parameters and returns</li>
+                        <li><i class="fas fa-code-branch"></i> Conditional logic</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Anagram Detector - Advanced JavaScript Daily Challenge</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
